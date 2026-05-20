@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>custom login page</title>
+    </head>
+
+    <br><br><hr>
+    <body>
+        <h3>custom login page</h3>
+        <form action="#" th:action="@{/authenticateTheUser}" method="post">
+
+            <p>
+                user name: <input type="text" name="username"/>
+            </p>
+
+            <p>
+                password: <input type="password" name="password"/>
+            </p>
+
+            <input type="submit" value="login">
+
+        </form>
+
+    </body>
+
+</html>
