@@ -22,14 +22,20 @@
 
 
         <hr>
-        <!-- add a link to point to /leaders  [this is only used by users with role: MANAGER] -->
-        <p><a th:href="@{/leaders}">leadership meeting</a> (only for managers)</p>
 
-        <!-- add a link to point to /systems  [this is only used by users with role: ADMIN] -->
-        <p><a th:href="@{/systems}">IT systems meeting</a> (only for admins)</p>
+        <div sec:authorize="hasRole('MANAGER')">
+            <!-- add a link to point to /leaders  [this is only used by users with role: MANAGER] -->
+            <p><a th:href="@{/leaders}">leadership meeting</a> (only for managers)</p>
+            <hr>
+        </div>
+
+        <div sec:authorize="hasRole('ADMIN')">
+            <!-- add a link to point to /systems  [this is only used by users with role: ADMIN] -->
+            <p><a th:href="@{/systems}">IT systems meeting</a> (only for admins)</p>
+            <hr>
+        </div>
 
 
-        <hr>
         <!-- logout button -->
         <br><br>
             <form action="#" th:action="@{/logout}" method="post">
