@@ -4,12 +4,30 @@
     <head>
         <meta charset="UTF-8">
         <title>custom login page</title>
+
+        <style>
+            .failed-login{
+                color: red;
+                animation: blinker 3s linear infinite;
+            }
+            @keyframes blinker {
+                50% {
+                    opacity: 0;
+                }
+            }
+        </style>
+
     </head>
 
     <br><br><hr>
     <body>
         <h3>custom login page</h3>
         <form action="#" th:action="@{/authenticateTheUser}" method="post">
+
+            <!-- check login error -->
+            <div th:if="${param.error}">
+                <i class="failed-login">invalid username or password!</i>
+            </div>
 
             <p>
                 user name: <input type="text" name="username"/>
