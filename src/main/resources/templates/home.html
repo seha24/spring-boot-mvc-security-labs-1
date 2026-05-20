@@ -1,13 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
     <head>
         <meta charset="UTF-8">
         <title>sehaSTEM home page</title>
     </head>
+
     <body>
         <h3>sehaSTEM home page</h3>
 
         <hr>
         welcome to sehaSTEM home page!!!
+
+        <!-- logout button -->
+        <br><br>
+            <form action="#" th:action="@{/logout}" method="post">
+                <input type="submit" value="logout">
+            </form>
     </body>
 </html>
