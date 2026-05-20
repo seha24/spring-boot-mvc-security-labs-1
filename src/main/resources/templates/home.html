@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<html lang="en" xmlns:th="https://www.thymeleaf.org/"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
     <head>
         <meta charset="UTF-8">
         <title>sehaSTEM home page</title>
@@ -11,10 +12,20 @@
         <hr>
         welcome to sehaSTEM home page!!!
 
+        <hr>
+        <!-- display username and authorities(roles) who is currently logged in -->
+        <p>
+            user: <span sec:authentication="principal.username" ></span>
+            <br><br>
+            role(s): <span sec:authentication="principal.authorities" ></span>
+        </p>
+
+        <hr>
         <!-- logout button -->
         <br><br>
             <form action="#" th:action="@{/logout}" method="post">
                 <input type="submit" value="logout">
             </form>
     </body>
+
 </html>
