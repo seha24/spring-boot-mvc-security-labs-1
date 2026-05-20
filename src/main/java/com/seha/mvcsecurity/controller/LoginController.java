@@ -8,9 +8,9 @@ public class LoginController {
 
     @GetMapping("/showMyLoginPage")
     public String showLoginForm(){
-        return "plain-login";
+        //return "plain-login";
+        return "fancy-login";
     }
-
 
 
 }
