@@ -20,6 +20,12 @@
             role(s): <span sec:authentication="principal.authorities" ></span>
         </p>
 
+
+        <hr>
+        <!-- add a link to point to /leaders  [this is only used by users with role: MANAGER] -->
+        <p><a th:href="@{/leaders}">leadership meeting</a> (only for managers)</p>
+
+
         <hr>
         <!-- logout button -->
         <br><br>
